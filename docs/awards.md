@@ -1,6 +1,6 @@
 # 獎狀掃描檔
 
-把圖檔丟進這個資料夾，檔名照下表。`src/data/resumeData.js` 的 `awards`、`outreach`
+把圖檔丟進 `public/awards/`，檔名照下表。`src/data/resumeData.js` 的 `awards`、`outreach`
 與 `outdoors` 已經把路徑接好了，檔案放進來就會自動生效 —— 不用改程式。
 
 沒放檔案的項目，點開時會顯示「尚未上傳」，不會出現破圖。
