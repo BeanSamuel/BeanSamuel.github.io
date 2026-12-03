@@ -4,7 +4,7 @@ import SectionViewer from '../components/SectionViewer';
 import HeroTerminal from '../components/HeroTerminal';
 import RotatingAvatar from '../components/RotatingAvatar';
 import useReducedMotion from '../hooks/useReducedMotion';
-import { FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
 const ROLES = [
   'NLP & AI Researcher',
@@ -55,6 +55,9 @@ const Home = () => {
           <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <a href={`https://github.com/${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="cyber-btn">
               <FaGithub aria-hidden="true" /> GitHub
+            </a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="cyber-btn">
+              <FaLinkedin aria-hidden="true" /> LinkedIn
             </a>
             <a href={`mailto:${personalInfo.email}`} className="cyber-btn">
               <FaEnvelope aria-hidden="true" /> Email
