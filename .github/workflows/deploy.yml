@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Same group as refresh-cp-stats.yml: both force-push gh-pages.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
