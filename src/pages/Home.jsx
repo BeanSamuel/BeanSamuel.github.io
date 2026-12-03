@@ -35,9 +35,8 @@ const Home = () => {
           {/* Height is reserved so the cycling text cannot shift the buttons
               below it as lines of different length swap in. */}
           <div style={{
-            fontFamily: 'var(--font-mono)',
             fontSize: '1.1rem',
-            color: 'var(--accent-secondary)',
+            color: 'var(--text-dim)',
             marginTop: '0.5rem',
             minHeight: '3.4rem',
           }}>
@@ -90,9 +89,7 @@ const Home = () => {
           {abilities.map((ability) => (
             <div key={ability.category}>
               <h3 style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.85rem',
-                color: 'var(--accent-primary)',
+                fontSize: '0.95rem',
                 paddingBottom: '0.6rem',
                 marginBottom: '0.8rem',
                 borderBottom: '1px solid var(--border-color)',

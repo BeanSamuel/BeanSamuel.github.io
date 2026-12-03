@@ -10,14 +10,13 @@ export const TerminalHeader = ({ title }) => (
   </div>
 );
 
+// Plain section: the terminal frame is reserved for the home-page hero, so it
+// stays a single accent instead of a template stamped on every block.
 const SectionViewer = ({ title, children }) => (
-  <div className="terminal-window">
-    <TerminalHeader title={`~/portfolio/${title.toLowerCase().replace(/\s+/g, '_')}`} />
-    <div className="terminal-body" style={{ padding: '2rem' }}>
-      <h2>{title}</h2>
-      <div>{children}</div>
-    </div>
-  </div>
+  <section className="section">
+    <h2>{title}</h2>
+    {children}
+  </section>
 );
 
 export default SectionViewer;

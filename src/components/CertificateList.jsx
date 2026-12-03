@@ -12,10 +12,9 @@ const itemStyle = {
 };
 
 const yearStyle = {
-  color: 'var(--accent-primary)',
-  marginLeft: '1rem',
-  fontSize: '0.9rem',
-  fontFamily: 'var(--font-mono)'
+  color: 'var(--text-dim)',
+  marginLeft: '0.75rem',
+  fontSize: '0.9rem'
 };
 
 const Lightbox = ({ award, label, onClose }) => {
@@ -59,7 +58,7 @@ const Lightbox = ({ award, label, onClose }) => {
         className="cyber-btn"
         style={{ position: 'absolute', top: '1rem', right: '1rem', padding: '0.4rem 1rem', fontSize: '0.85rem' }}
       >
-        [ CLOSE ]
+        關閉 ✕
       </button>
 
       {/* Clicks on the certificate itself must not fall through to the backdrop. */}
@@ -72,8 +71,7 @@ const Lightbox = ({ award, label, onClose }) => {
             borderRadius: '4px',
             background: 'var(--panel-bg)',
             color: 'var(--text-dim)',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.85rem',
+            fontSize: '0.9rem',
             textAlign: 'center'
           }}
         >
@@ -100,15 +98,15 @@ const Lightbox = ({ award, label, onClose }) => {
       )}
 
       <div style={{ textAlign: 'center', maxWidth: '900px' }}>
-        <div style={{ color: '#fff', fontSize: '0.95rem' }}>{award.title}</div>
+        <div style={{ color: 'var(--text-head)', fontSize: '0.95rem' }}>{award.title}</div>
         {award.year && (
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>
-            [{award.year}]
+          <div className="meta" style={{ marginTop: '0.25rem' }}>
+            {award.year}
           </div>
         )}
       </div>
 
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-dim)' }}>
+      <div className="meta" style={{ fontSize: '0.75rem' }}>
         Esc 或點擊背景關閉
       </div>
     </div>
@@ -138,14 +136,14 @@ const CertificateList = ({ data, label = '獎狀' }) => {
                 className="cert-trigger"
               >
                 {item.title}
-                <span style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginLeft: '0.5rem' }}>
-                  [ {label} ]
+                <span className="meta" style={{ fontSize: '0.8rem', marginLeft: '0.5rem' }}>
+                  {label} ↗
                 </span>
               </button>
             ) : (
-              <span style={{ color: '#fff', fontWeight: 500 }}>{item.title}</span>
+              <span style={{ color: 'var(--text-head)', fontWeight: 500 }}>{item.title}</span>
             )}
-            {item.year && <span style={yearStyle}>[{item.year}]</span>}
+            {item.year && <span style={yearStyle}>{item.year}</span>}
           </li>
         ))}
       </ul>

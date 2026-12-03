@@ -22,7 +22,7 @@ const StatTile = ({ label, value, sub }) => (
         fontFamily: 'var(--font-mono)',
         fontSize: '1.75rem',
         fontWeight: 700,
-        color: 'var(--accent-primary)',
+        color: 'var(--text-head)',
         lineHeight: 1.2,
       }}
     >
@@ -98,7 +98,7 @@ const Competitive = () => {
   return (
     <div>
       <SectionViewer title="Competitive Programming">
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', marginBottom: '1.5rem', color: 'var(--text-dim)' }}>
+        <p className="meta" style={{ marginBottom: '1.5rem' }}>
           Every solution I write while practising gets pushed to{' '}
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
             {cppPracticeRepo}
@@ -154,7 +154,7 @@ const Competitive = () => {
             <div
               key={item.title}
               style={{
-                background: 'rgba(0,0,0,0.5)',
+                background: 'var(--panel-bg)',
                 border: `1px solid ${item.color}`,
                 borderRadius: '8px',
                 padding: '1.2rem',
@@ -166,7 +166,7 @@ const Competitive = () => {
                   {item.year}
                 </span>
               </div>
-              <div style={{ color: '#fff', fontSize: '0.95rem', lineHeight: 1.4 }}>{item.title}</div>
+              <div style={{ color: 'var(--text-head)', fontSize: '0.95rem', lineHeight: 1.4 }}>{item.title}</div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: item.color, marginTop: '0.4rem' }}>
                 {item.result}
               </div>
@@ -180,8 +180,8 @@ const Competitive = () => {
       </SectionViewer>
 
       <SectionViewer title="CSES Progress">
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-dim)', marginBottom: '1.5rem' }}>
-          <span style={{ color: 'var(--accent-primary)' }}>{cses.total}</span> problems across{' '}
+        <p className="meta" style={{ marginBottom: '1.5rem' }}>
+          <span style={{ color: 'var(--text-head)', fontWeight: 600 }}>{cses.total}</span> problems across{' '}
           {cses.categories.length} categories of the{' '}
           <a href="https://cses.fi/problemset/" target="_blank" rel="noopener noreferrer">
             CSES problem set

@@ -1,29 +1,22 @@
 import { NavLink } from 'react-router-dom';
-import { FaHome, FaBriefcase, FaCode, FaScroll, FaTerminal, FaGamepad, FaTools } from 'react-icons/fa';
 
 const tabs = [
-  { path: '/',            label: 'Home',        icon: <FaHome /> },
-  { path: '/experience',  label: 'Experience',  icon: <FaBriefcase /> },
-  { path: '/projects',    label: 'Projects',    icon: <FaCode /> },
-  { path: '/research',    label: 'Research',    icon: <FaScroll /> },
-  { path: '/competitive', label: 'Competitive', icon: <FaTerminal /> },
+  { path: '/',            label: 'Home' },
+  { path: '/experience',  label: 'Experience' },
+  { path: '/projects',    label: 'Projects' },
+  { path: '/research',    label: 'Research' },
+  { path: '/competitive', label: 'Competitive' },
   // Real static page outside the SPA (public/tools/), so it's a plain link,
   // not a router route — absolute path lands right regardless of the hash.
-  { path: '/tools/',      label: 'Tools',       icon: <FaTools />, external: true },
-  // Tinted differently so the games read as a detour from the portfolio
-  // proper — the old divider and "GAMES" label did the same job noisily.
-  { path: '/playground',  label: 'Playground',  icon: <FaGamepad />, accent: 'var(--accent-secondary)' },
+  { path: '/tools/',      label: 'Tools', external: true },
+  { path: '/playground',  label: 'Playground' },
 ];
 
-const tabStyle = (isActive, accent = 'var(--accent-primary)') => ({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.45rem',
+const tabStyle = (isActive) => ({
   padding: '0.4rem 0.75rem',
-  fontFamily: 'var(--font-mono)',
-  fontSize: '0.85rem',
+  fontSize: '0.9rem',
   textDecoration: 'none',
-  color: isActive ? accent : 'var(--text-dim)',
+  color: isActive ? 'var(--accent-primary)' : 'var(--text-dim)',
   background: isActive ? 'var(--accent-soft)' : 'transparent',
   borderRadius: '4px',
   transition: 'color var(--ease), background-color var(--ease)',
@@ -42,17 +35,17 @@ const Navbar = () => (
   }}>
     {tabs.map((tab) =>
       tab.external ? (
-        <a key={tab.path} href={tab.path} style={tabStyle(false, tab.accent)}>
-          {tab.icon} {tab.label}
+        <a key={tab.path} href={tab.path} style={tabStyle(false)}>
+          {tab.label}
         </a>
       ) : (
         <NavLink
           key={tab.path}
           to={tab.path}
           end={tab.path === '/'}
-          style={({ isActive }) => tabStyle(isActive, tab.accent)}
+          style={({ isActive }) => tabStyle(isActive)}
         >
-          {tab.icon} {tab.label}
+          {tab.label}
         </NavLink>
       )
     )}
