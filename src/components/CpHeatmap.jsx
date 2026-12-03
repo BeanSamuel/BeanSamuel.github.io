@@ -8,10 +8,10 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 // Buckets tuned to this repo's rhythm: a normal session lands 1-2 problems,
 // a grind day lands 8+.
 const LEVELS = [
-  { min: 0, bg: 'rgba(217, 152, 79, 0.05)', border: 'rgba(217, 152, 79, 0.12)' },
-  { min: 1, bg: 'rgba(217, 152, 79, 0.22)', border: 'rgba(217, 152, 79, 0.28)' },
-  { min: 3, bg: 'rgba(217, 152, 79, 0.42)', border: 'rgba(217, 152, 79, 0.48)' },
-  { min: 5, bg: 'rgba(217, 152, 79, 0.66)', border: 'rgba(217, 152, 79, 0.72)' },
+  { min: 0, bg: 'rgba(87, 201, 214, 0.05)', border: 'rgba(87, 201, 214, 0.12)' },
+  { min: 1, bg: 'rgba(87, 201, 214, 0.22)', border: 'rgba(87, 201, 214, 0.28)' },
+  { min: 3, bg: 'rgba(87, 201, 214, 0.42)', border: 'rgba(87, 201, 214, 0.48)' },
+  { min: 5, bg: 'rgba(87, 201, 214, 0.66)', border: 'rgba(87, 201, 214, 0.72)' },
   { min: 8, bg: 'var(--accent-primary)', border: 'var(--accent-primary)' },
 ];
 

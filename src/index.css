@@ -1,19 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
-  /* Warm dark palette: amber accent instead of the stock dev-portfolio cyan. */
-  --bg-color: #14120f;
-  --panel-bg: #1b1915;
-  --panel-raised: #221f1a;
-  --text-head: #f1ebe0;
-  --text-main: #d6d0c4;
-  --text-dim: #958c7d;
-  --accent-primary: #e8b06e;
-  --accent-secondary: #c97b5a;
-  --accent-tertiary: #b8a07a;
-  --accent-soft: rgba(217, 152, 79, 0.12);
-  --border-color: #2c2822;
-  --border-strong: #3d3830;
+  /* Cyan is reserved for links, nav state, org names and markers. */
+  --bg-color: #0f1115;
+  --panel-bg: #14171c;
+  --panel-raised: #1a1e24;
+  --text-head: #e8ebf0;
+  --text-main: #c9ced6;
+  --text-dim: #8a919e;
+  --accent-primary: #57c9d6;
+  --accent-secondary: #c76b86;
+  --accent-tertiary: #6fb3bd;
+  --accent-soft: rgba(87, 201, 214, 0.1);
+  --border-color: #262b33;
+  --border-strong: #333a45;
   /* Neither Latin face ships Traditional Chinese, so the CJK fallbacks are
      named explicitly — left to the generic sans-serif, 趙啟翔 and 國立中央大學
      resolve to a Simplified-shaped face on some systems. */
@@ -116,7 +116,7 @@ a {
   transition: color var(--ease);
 }
 a:hover {
-  color: #f3c88f;
+  color: #9fe4ed;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -218,7 +218,7 @@ a:hover {
 
 /* Page sections (components/SectionViewer.jsx): whitespace and a rule, no frame. */
 .section { margin-bottom: 3.5rem; }
-/* Small amber bar before each section title: the one decorative use of colour. */
+/* Small accent bar before each section title: the one decorative use of colour. */
 .section > h2 {
   display: flex;
   align-items: center;
