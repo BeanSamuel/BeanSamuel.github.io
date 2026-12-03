@@ -1,7 +1,7 @@
 // Shared on-screen controls for touch devices. The desktop path uses pointer
 // lock + keyboard; phones drive the same `keys` map through these buttons.
 
-export const padStyle = {
+const padStyle = {
   height: '46px',
   background: 'var(--accent-soft)',
   border: '1px solid var(--border-strong)',

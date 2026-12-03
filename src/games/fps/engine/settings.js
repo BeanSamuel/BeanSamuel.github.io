@@ -28,17 +28,13 @@ function load() {
   return SENS_DEFAULT;
 }
 
-export function getSensitivity() {
-  return multiplier;
-}
-
 // radians of yaw per pixel of raw mouse movement — what useControls multiplies
 // the accumulated mouse delta by.
 export function getMouseSens() {
   return BASE_RAD_PER_PX * multiplier;
 }
 
-export function setSensitivity(v) {
+function setSensitivity(v) {
   const next = clamp(v);
   if (next === multiplier) return;
   multiplier = next;

@@ -251,5 +251,3 @@ export function hashState(state) {
   mix(state.projectiles.length);
   return h >>> 0;
 }
-
-export { WEAPONS, map as duelMap };

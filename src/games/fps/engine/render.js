@@ -285,5 +285,3 @@ export function drawEndOverlay(ctx, { title, titleColor, lines = [] }) {
   });
   ctx.shadowBlur = 0;
 }
-
-export { SW, SH };

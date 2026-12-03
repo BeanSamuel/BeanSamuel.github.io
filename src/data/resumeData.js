@@ -3,7 +3,6 @@ export const personalInfo = {
   chineseName: "趙啟翔",
   github: "BeanSamuel",
   email: "samuelchao921221@gmail.com",
-  website: "https://beansamuel.github.io",
   role: "NLP Researcher | Backend Developer",
 };
 

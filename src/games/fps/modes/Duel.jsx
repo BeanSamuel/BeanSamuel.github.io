@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
-import { duelMap as map, DT, DUEL_CFG, WEAPONS } from '../sim/duelSim';
+import { DT, DUEL_CFG } from '../sim/duelSim';
+import { duelMap as map } from '../engine/maps';
+import { WEAPONS } from '../engine/weapons';
 import { SW, SH } from '../engine/geometry';
 import { useControls } from '../engine/input';
 import {

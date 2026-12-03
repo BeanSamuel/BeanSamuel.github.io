@@ -1,4 +1,4 @@
-import { duelMap as map } from './duelSim';
+import { duelMap as map } from '../engine/maps';
 import { normAngle } from '../engine/geometry';
 import { WEAPONS } from '../engine/weapons';
 

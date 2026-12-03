@@ -3,7 +3,7 @@
 // the anti-cheat hash comparison (see net/anticheat.js) fires immediately.
 // Math.random() is banned inside any simulation that networking touches.
 
-export function mulberry32(seed) {
+function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {
     a |= 0;

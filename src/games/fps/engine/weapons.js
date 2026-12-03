@@ -36,8 +36,6 @@ export const WEAPONS = [
   },
 ];
 
-export const WEAPON_BY_ID = Object.fromEntries(WEAPONS.map((w) => [w.id, w]));
-
 // Fresh per-weapon ammo state for a loadout (used at spawn / round reset).
 export function makeLoadout() {
   return WEAPONS.map((w) => ({
