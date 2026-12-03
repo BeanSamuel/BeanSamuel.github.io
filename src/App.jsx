@@ -48,9 +48,14 @@ function App() {
           flexWrap: 'wrap',
         }}>
           <span>© {new Date().getFullYear()} {personalInfo.name}</span>
-          <a href={`https://github.com/${personalInfo.github}`} target="_blank" rel="noopener noreferrer">
-            github.com/{personalInfo.github}
-          </a>
+          <span style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+            <a href={`https://github.com/${personalInfo.github}`} target="_blank" rel="noopener noreferrer">
+              github.com/{personalInfo.github}
+            </a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </span>
         </footer>
 
       </div>
