@@ -42,20 +42,8 @@ const Playground = () => {
             <button
               key={g.key}
               onClick={() => navigate(`/playground/${g.key}`)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.45rem 1rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                borderRadius: '4px',
-                color: isActive ? g.color : 'var(--text-dim)',
-                background: isActive ? 'var(--accent-soft)' : 'transparent',
-                border: `1px solid ${isActive ? 'var(--border-strong)' : 'var(--border-color)'}`,
-                transition: 'color var(--ease), background-color var(--ease), border-color var(--ease)',
-              }}
+              className={`tab-btn${isActive ? ' active' : ''}`}
+              style={{ '--tab-color': g.color }}
             >
               {g.icon} {g.label}
             </button>

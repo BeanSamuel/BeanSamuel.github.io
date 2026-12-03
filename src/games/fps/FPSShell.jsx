@@ -33,14 +33,8 @@ const FPSShell = () => {
             <button
               key={m.key}
               onClick={() => setMode(m.key)}
-              style={{
-                padding: '0.45rem 1rem', fontFamily: 'var(--font-mono)', fontSize: '0.85rem',
-                cursor: 'pointer', borderRadius: '4px',
-                color: on ? m.color : 'var(--text-dim)',
-                background: on ? 'var(--accent-soft)' : 'transparent',
-                border: `1px solid ${on ? 'var(--border-strong)' : 'var(--border-color)'}`,
-                transition: 'color var(--ease), background-color var(--ease), border-color var(--ease)',
-              }}
+              className={`tab-btn${on ? ' active' : ''}`}
+              style={{ '--tab-color': m.color }}
             >
               {m.label}
             </button>

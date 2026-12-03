@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { personalInfo } from '../data/resumeData';
 import useReducedMotion from '../hooks/useReducedMotion';
+import { TerminalHeader } from './SectionViewer';
 
 const LINES = [
   { kind: 'cmd', text: 'whoami' },
@@ -38,14 +39,7 @@ const HeroTerminal = () => {
 
   return (
     <div className="terminal-window">
-      <div className="terminal-header">
-        <div className="window-controls">
-          <div className="control close"></div>
-          <div className="control minimize"></div>
-          <div className="control maximize"></div>
-        </div>
-        <div className="window-title">~/about</div>
-      </div>
+      <TerminalHeader title="~/about" />
       {/* Height is reserved for the full text so the page below does not jump
           as lines land — the reveal is the only thing that should move. */}
       <div

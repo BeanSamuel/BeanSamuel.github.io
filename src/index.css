@@ -149,6 +149,29 @@ a:hover {
   text-decoration: none;
 }
 
+/* Segmented picker buttons (Playground games, FPS modes, aim drills).
+   --tab-color tints the active one. */
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease);
+}
+.tab-btn.active {
+  color: var(--tab-color, var(--accent-primary));
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+.tab-btn:disabled { cursor: default; }
+
 /* Résumé lists (components/Lists.jsx) */
 .timeline-item {
   position: relative;

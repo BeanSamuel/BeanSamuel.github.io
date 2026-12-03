@@ -271,14 +271,8 @@ const AimTrainer = () => {
             key={key}
             onClick={() => !playing && setDrill(key)}
             disabled={playing}
-            style={{
-              padding: '0.4rem 0.9rem', fontFamily: 'var(--font-mono)', fontSize: '0.82rem',
-              cursor: playing ? 'default' : 'pointer', borderRadius: '4px',
-              color: drill === key ? 'var(--accent-primary)' : 'var(--text-dim)',
-              background: drill === key ? 'var(--accent-soft)' : 'transparent',
-              border: `1px solid ${drill === key ? 'var(--border-strong)' : 'var(--border-color)'}`,
-              opacity: playing && drill !== key ? 0.4 : 1,
-            }}
+            className={`tab-btn${drill === key ? ' active' : ''}`}
+            style={{ padding: '0.4rem 0.9rem', fontSize: '0.82rem', opacity: playing && drill !== key ? 0.4 : 1 }}
           >
             {d.label}{best[key] ? ` · best ${best[key].hits}` : ''}
           </button>
