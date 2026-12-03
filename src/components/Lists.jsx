@@ -1,28 +1,8 @@
 
-const listItemStyle = {
-  marginBottom: '2rem',
-  borderLeft: '2px solid var(--border-color)',
-  paddingLeft: '1.5rem',
-  position: 'relative'
-};
-
-const dotStyle = {
-  content: '""',
-  position: 'absolute',
-  left: '-6px',
-  top: '0px',
-  width: '10px',
-  height: '10px',
-  background: 'var(--bg-color)',
-  border: '2px solid var(--accent-primary)',
-  borderRadius: '50%'
-};
-
 export const ExperienceList = ({ data }) => (
   <div>
     {data.map((item, idx) => (
-      <div key={idx} style={listItemStyle}>
-        <div style={dotStyle}></div>
+      <div key={idx} className="timeline-item">
         <h3 style={{ color: 'var(--accent-tertiary)', marginBottom: '0.3rem' }}>{item.title}</h3>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--text-dim)', marginBottom: '1rem' }}>
           {item.company} {'//'} {item.period}
@@ -40,8 +20,7 @@ export const ExperienceList = ({ data }) => (
 export const EducationList = ({ data }) => (
   <div>
     {data.map((item, idx) => (
-      <div key={idx} style={listItemStyle}>
-         <div style={dotStyle}></div>
+      <div key={idx} className="timeline-item">
         <h3 style={{ color: 'var(--accent-tertiary)' }}>{item.institution}</h3>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--text-dim)', margin: '0.5rem 0' }}>
           {item.department} | {item.period}
@@ -55,7 +34,7 @@ export const EducationList = ({ data }) => (
 export const PublicationList = ({ data }) => (
   <div>
     {data.map((item, idx) => (
-      <div key={idx} style={{ marginBottom: '1.5rem', background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '4px', border: '1px solid var(--border-color)' }}>
+      <div key={idx} className="card">
         <h4 style={{ color: '#fff', fontSize: '1.1rem', marginBottom: '0.5rem' }}>{item.title}</h4>
         <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
           <span style={{ color: 'var(--accent-primary)' }}>Authors:</span> {item.authors}
@@ -76,19 +55,7 @@ export const PublicationList = ({ data }) => (
 export const WritingList = ({ data }) => (
   <div>
     {data.map((item, idx) => (
-      <div
-        key={idx}
-        style={{
-          marginBottom: '1.5rem',
-          background: 'rgba(255,255,255,0.03)',
-          padding: '1.5rem',
-          borderRadius: '4px',
-          border: '1px solid var(--border-color)',
-          transition: 'border-color 0.3s ease'
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
-      >
+      <div key={idx} className="card card-hover">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
           <div>
             <h4 style={{ color: '#fff', fontSize: '1.15rem', margin: 0 }}>{item.title}</h4>
@@ -153,19 +120,7 @@ export const WritingList = ({ data }) => (
 export const ProjectList = ({ data }) => (
   <div>
     {data.map((item, idx) => (
-      <div
-        key={idx}
-        style={{
-          marginBottom: '1.5rem',
-          background: 'rgba(255,255,255,0.03)',
-          padding: '1.5rem',
-          borderRadius: '4px',
-          border: '1px solid var(--border-color)',
-          transition: 'border-color 0.3s ease'
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
-      >
+      <div key={idx} className="card card-hover">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h4 style={{ color: '#fff', fontSize: '1.05rem', margin: 0 }}>{item.name}</h4>
           <span style={{

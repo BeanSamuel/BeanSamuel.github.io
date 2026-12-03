@@ -18,24 +18,6 @@ const yearStyle = {
   fontFamily: 'var(--font-mono)'
 };
 
-// Strips the button back to list-item text; only the underline and the trailing
-// marker say it opens something.
-const triggerStyle = {
-  background: 'none',
-  border: 'none',
-  padding: 0,
-  margin: 0,
-  font: 'inherit',
-  color: '#fff',
-  fontWeight: 500,
-  textAlign: 'left',
-  cursor: 'pointer',
-  textDecorationLine: 'underline',
-  textDecorationStyle: 'dotted',
-  textDecorationColor: 'var(--border-strong)',
-  textUnderlineOffset: '0.25em'
-};
-
 const Lightbox = ({ award, label, onClose }) => {
   const closeRef = useRef(null);
   // Paths are wired ahead of the scans, so a 404 is an expected state.
@@ -153,9 +135,7 @@ const CertificateList = ({ data, label = '獎狀' }) => {
               <button
                 ref={(el) => { triggerRefs.current[idx] = el; }}
                 onClick={() => setOpenIdx(idx)}
-                style={triggerStyle}
-                onMouseEnter={(e) => { e.currentTarget.style.textDecorationColor = 'var(--accent-primary)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.textDecorationColor = 'var(--border-strong)'; }}
+                className="cert-trigger"
               >
                 {item.title}
                 <span style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginLeft: '0.5rem' }}>
