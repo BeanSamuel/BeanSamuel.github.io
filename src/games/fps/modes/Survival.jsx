@@ -8,7 +8,8 @@ import {
   drawBanner, drawTitle, drawEndOverlay,
 } from '../engine/render';
 import { TouchPad } from './touch';
-import { PauseOverlay, CanvasStage } from './PauseOverlay';
+import { PauseOverlay } from './PauseOverlay';
+import { HudBar, Stat, HpStat, AmmoStat, GameCanvas, Hint, BigButton } from './hud';
 
 const map = survivalMap;
 
@@ -324,45 +325,35 @@ const Survival = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.88rem' }}>
-        <span><span style={{ color: 'var(--text-dim)' }}>HP </span><span style={{ color: health > 50 ? '#27c93f' : health > 25 ? '#ffbd2e' : '#ff5f56' }}>{health}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>AMMO </span><span style={{ color: reloading ? '#ffbd2e' : 'var(--accent-primary)' }}>{reloading ? '--' : ammo}</span><span style={{ color: 'var(--text-dim)' }}> / {reserve}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>WAVE </span><span style={{ color: 'var(--accent-primary)' }}>{wave}/{WAVES.length}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>LEFT </span><span style={{ color: 'var(--accent-secondary)' }}>{Math.max(0, waveTotal - kills)}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>SCORE </span><span style={{ color: '#ffbb00' }}>{score}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>STATUS </span><span style={{ color: phaseColor }}>{phase.toUpperCase()}</span></span>
-      </div>
+      <HudBar>
+        <HpStat hp={health} />
+        <AmmoStat label="AMMO" ammo={ammo} reserve={reserve} reloading={reloading} />
+        <Stat label="WAVE" color="var(--accent-primary)">{wave}/{WAVES.length}</Stat>
+        <Stat label="LEFT" color="var(--accent-secondary)">{Math.max(0, waveTotal - kills)}</Stat>
+        <Stat label="SCORE" color="#ffbb00">{score}</Stat>
+        <Stat label="STATUS" color={phaseColor}>{phase.toUpperCase()}</Stat>
+      </HudBar>
 
-      <div style={{ textAlign: 'center' }}>
-        <CanvasStage>
-          <canvas
-            ref={canvasRef} width={SW} height={SH}
-            onPointerDown={onCanvasPointerDown}
-            onContextMenu={(e) => e.preventDefault()}
-            style={{ border: '1px solid var(--border-color)', borderRadius: '4px', maxWidth: '100%', display: 'block', margin: '0 auto', cursor: 'crosshair', touchAction: 'none' }}
-          />
-          {paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="END" />}
-        </CanvasStage>
-      </div>
+      <GameCanvas
+        canvasRef={canvasRef}
+        onPointerDown={onCanvasPointerDown}
+        overlay={paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="END" />}
+      />
 
       {phase !== 'playing' && (
-        <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-          <button onClick={startGame} className="cyber-btn" style={{ fontSize: '0.95rem', padding: '0.75rem 2rem' }}>
-            {phase === 'idle' ? '[ START GAME ]' : '[ PLAY AGAIN ]'}
-          </button>
-        </div>
+        <BigButton onClick={startGame}>{phase === 'idle' ? '[ START GAME ]' : '[ PLAY AGAIN ]'}</BigButton>
       )}
 
       {phase === 'playing' && (
         <TouchPad controls={controls} onFire={shoot} onReload={reload} gs={gs} />
       )}
 
-      <p style={{ textAlign: 'center', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', marginTop: '1.2rem' }}>
+      <Hint>
         [ W/A/S/D ] Move &nbsp;·&nbsp; [ Mouse / ←→ ] Look &nbsp;·&nbsp; [ Click / SPACE ] Shoot &nbsp;·&nbsp; [ R ] Reload
-      </p>
-      <p style={{ textAlign: 'center', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginTop: '0.4rem' }}>
+      </Hint>
+      <Hint sub>
         Survive <span style={{ color: 'var(--accent-primary)' }}>{WAVES.length}</span> waves · they shoot back, and they hunt you around corners
-      </p>
+      </Hint>
     </div>
   );
 };

@@ -9,7 +9,8 @@ import {
   drawCrosshair, drawMuzzle, drawVignette, drawMinimap, drawHpBar, drawAmmo, drawEndOverlay,
 } from '../engine/render';
 import { TouchPad } from './touch';
-import { PauseOverlay, CanvasStage } from './PauseOverlay';
+import { PauseOverlay } from './PauseOverlay';
+import { HudBar, Stat, HpStat, AmmoStat, GameCanvas, Hint } from './hud';
 
 // Shared duel presentation. Given a driver (local AI or networked lockstep),
 // runs a fixed-timestep loop, renders from the local player's camera and shows
@@ -208,26 +209,20 @@ const Duel = ({ makeDriver, statusText, hint, canRematch, onExit }) => {
   const s = hud;
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.88rem' }}>
+      <HudBar>
         <span><span style={{ color: 'var(--text-dim)' }}>YOU </span><span style={{ color: '#45f3ff' }}>{s.myScore}</span><span style={{ color: 'var(--text-dim)' }}> — </span><span style={{ color: '#ff2a6d' }}>{s.foeScore}</span><span style={{ color: 'var(--text-dim)' }}> FOE</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>HP </span><span style={{ color: s.myHp > 50 ? '#27c93f' : s.myHp > 25 ? '#ffbd2e' : '#ff5f56' }}>{s.myHp}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>{WEAPONS[s.weapon].name} </span><span style={{ color: s.reloading ? '#ffbd2e' : 'var(--accent-primary)' }}>{s.reloading ? '--' : s.ammo}</span><span style={{ color: 'var(--text-dim)' }}> / {s.reserve}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>NET </span><span style={{ color: s.status === 'live' ? '#27c93f' : '#ffbd2e' }}>{statusText || s.status.toUpperCase()}</span></span>
-      </div>
+        <HpStat hp={s.myHp} />
+        <AmmoStat label={WEAPONS[s.weapon].name} ammo={s.ammo} reserve={s.reserve} reloading={s.reloading} />
+        <Stat label="NET" color={s.status === 'live' ? '#27c93f' : '#ffbd2e'}>{statusText || s.status.toUpperCase()}</Stat>
+      </HudBar>
 
-      <div style={{ textAlign: 'center' }}>
-        <CanvasStage>
-          <canvas
-            ref={canvasRef} width={SW} height={SH}
-            onPointerDown={onCanvasPointerDown}
-            onPointerUp={onCanvasPointerUp}
-            onPointerLeave={onCanvasPointerUp}
-            onContextMenu={(e) => e.preventDefault()}
-            style={{ border: '1px solid var(--border-color)', borderRadius: '4px', maxWidth: '100%', display: 'block', margin: '0 auto', cursor: 'crosshair', touchAction: 'none' }}
-          />
-          {paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="MENU" />}
-        </CanvasStage>
-      </div>
+      <GameCanvas
+        canvasRef={canvasRef}
+        onPointerDown={onCanvasPointerDown}
+        onPointerUp={onCanvasPointerUp}
+        onPointerLeave={onCanvasPointerUp}
+        overlay={paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="MENU" />}
+      />
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', marginTop: '1.2rem', flexWrap: 'wrap' }}>
         {(s.phase === 'matchover' && canRematch) && (
@@ -238,10 +233,8 @@ const Duel = ({ makeDriver, statusText, hint, canRematch, onExit }) => {
 
       <TouchPad controls={controls} onFire={() => { controls.setKey('MouseLeft', true); setTimeout(() => controls.setKey('MouseLeft', false), 120); }} onReload={() => controls.setKey('KeyR', true)} />
 
-      <p style={{ textAlign: 'center', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', marginTop: '1.2rem' }}>
-        [ WASD ] Move · [ Mouse ] Aim · [ Click/SPACE ] Fire · [ Shift ] Dash · [ 1-5 ] Weapon · [ R ] Reload
-      </p>
-      {hint && <p style={{ textAlign: 'center', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginTop: '0.4rem' }}>{hint}</p>}
+      <Hint>[ WASD ] Move · [ Mouse ] Aim · [ Click/SPACE ] Fire · [ Shift ] Dash · [ 1-5 ] Weapon · [ R ] Reload</Hint>
+      {hint && <Hint sub>{hint}</Hint>}
     </div>
   );
 };

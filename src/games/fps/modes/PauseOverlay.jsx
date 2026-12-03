@@ -32,11 +32,3 @@ export function PauseOverlay({ onResume, onQuit, quitLabel = 'QUIT' }) {
   );
 }
 
-// Wrap a canvas so the overlay can position over it. Keeps the canvas centred.
-export function CanvasStage({ children }) {
-  return (
-    <div style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
-      {children}
-    </div>
-  );
-}

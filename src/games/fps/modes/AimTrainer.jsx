@@ -6,7 +6,8 @@ import {
   makeCamera, clearScreen, renderWorld, projectPoint, drawClipped, drawOrb,
   drawCrosshair, drawMuzzle, drawTitle, drawEndOverlay,
 } from '../engine/render';
-import { PauseOverlay, CanvasStage } from './PauseOverlay';
+import { PauseOverlay } from './PauseOverlay';
+import { HudBar, Stat, GameCanvas, Hint, BigButton } from './hud';
 
 const map = aimMap;
 const CENTER = { x: 6.5, y: 4.5 };
@@ -279,36 +280,24 @@ const AimTrainer = () => {
         ))}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.88rem' }}>
-        <span><span style={{ color: 'var(--text-dim)' }}>TIME </span><span style={{ color: 'var(--accent-primary)' }}>{hud.time}s</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>HITS </span><span style={{ color: '#27c93f' }}>{hud.hits}</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>ACC </span><span style={{ color: 'var(--accent-primary)' }}>{acc}%</span></span>
-        <span><span style={{ color: 'var(--text-dim)' }}>COMBO </span><span style={{ color: '#ffbb00' }}>x{hud.combo}</span></span>
-      </div>
+      <HudBar>
+        <Stat label="TIME" color="var(--accent-primary)">{hud.time}s</Stat>
+        <Stat label="HITS" color="#27c93f">{hud.hits}</Stat>
+        <Stat label="ACC" color="var(--accent-primary)">{acc}%</Stat>
+        <Stat label="COMBO" color="#ffbb00">x{hud.combo}</Stat>
+      </HudBar>
 
-      <div style={{ textAlign: 'center' }}>
-        <CanvasStage>
-          <canvas
-            ref={canvasRef} width={SW} height={SH}
-            onPointerDown={onCanvasPointerDown}
-            onContextMenu={(e) => e.preventDefault()}
-            style={{ border: '1px solid var(--border-color)', borderRadius: '4px', maxWidth: '100%', display: 'block', margin: '0 auto', cursor: 'crosshair', touchAction: 'none' }}
-          />
-          {paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="END" />}
-        </CanvasStage>
-      </div>
+      <GameCanvas
+        canvasRef={canvasRef}
+        onPointerDown={onCanvasPointerDown}
+        overlay={paused && <PauseOverlay onResume={resume} onQuit={quit} quitLabel="END" />}
+      />
 
-      {!playing && (
-        <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-          <button onClick={startGame} className="cyber-btn" style={{ fontSize: '0.95rem', padding: '0.75rem 2rem' }}>
-            {result ? '[ RETRY ]' : '[ START ]'}
-          </button>
-        </div>
-      )}
+      {!playing && <BigButton onClick={startGame}>{result ? '[ RETRY ]' : '[ START ]'}</BigButton>}
 
-      <p style={{ textAlign: 'center', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', marginTop: '1.2rem' }}>
+      <Hint>
         [ Mouse / ←→ ] Aim &nbsp;·&nbsp; [ Click / SPACE ] Shoot &nbsp;·&nbsp; 60s · targets pop, keep your crosshair on them
-      </p>
+      </Hint>
     </div>
   );
 };
