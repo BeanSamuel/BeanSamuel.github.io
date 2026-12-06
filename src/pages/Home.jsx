@@ -4,7 +4,7 @@ import SectionViewer from '../components/SectionViewer';
 import HeroTerminal from '../components/HeroTerminal';
 import RotatingAvatar from '../components/RotatingAvatar';
 import useReducedMotion from '../hooks/useReducedMotion';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf } from 'react-icons/fa';
 
 const ROLES = [
   'NLP & AI Researcher',
@@ -61,6 +61,12 @@ const Home = () => {
             </a>
             <a href={`mailto:${personalInfo.email}`} className="cyber-btn">
               <FaEnvelope aria-hidden="true" /> Email
+            </a>
+            <a href={`${import.meta.env.BASE_URL}resume-en.pdf`} download="Samuel_Chao_Resume.pdf" className="cyber-btn">
+              <FaFilePdf aria-hidden="true" /> Resume (EN)
+            </a>
+            <a href={`${import.meta.env.BASE_URL}resume-zh.pdf`} download="趙啟翔_履歷.pdf" className="cyber-btn">
+              <FaFilePdf aria-hidden="true" /> 履歷 (中文)
             </a>
           </div>
         </div>

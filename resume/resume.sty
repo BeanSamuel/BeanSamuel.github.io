@@ -1,0 +1,53 @@
+% Shared layout for resume-zh.tex / resume-en.tex (build with resume/build.sh, LuaLaTeX)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}
+\RequirePackage[letterpaper,top=0.6in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{fontawesome5}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{xurl}
+
+% Original: Times New Roman + PMingLiU (regular CJK) + DFKai-SB bold (bold CJK).
+% Regular CJK is LiSong Pro (儷宋), not PMingLiU: PMingLiU needs its TrueType hinting to place
+% strokes, which TeX's subsetting drops, so Chrome/FreeType viewers garble glyphs like 主.
+% BiauKai is macOS's 標楷體 (same design as DFKai-SB). build.sh symlinks both here.
+% LuaLaTeX, not XeLaTeX: xdvipdfmx-embedded TrueType CJK falls back to sans in macOS Preview.
+\directlua{
+  luaotfload.add_fallback("cjk", {"file:LiSong.ttf:mode=base;"})
+  luaotfload.add_fallback("cjkbold", {"file:BiauKai.ttc(1):mode=base;embolden=1.6;"})
+}
+\setmainfont{Times New Roman}[
+  RawFeature={fallback=cjk},
+  BoldFeatures={RawFeature={fallback=cjkbold}}]
+\linespread{1.08}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+
+\newcommand{\blue}[1]{\textcolor[RGB]{5,99,193}{\underline{#1}}}
+\newcommand{\weblink}[1]{\href{#1}{\blue{\url{#1}}}}
+
+\newcommand{\name}[1]{\begin{center}{\fontsize{20}{24}\selectfont\bfseries #1}\end{center}\vspace{-1.1em}}
+\newcommand{\contact}[4]{%
+  \begin{center}\small
+  \reflectbox{\faPhone}~#1\quad
+  \faEnvelope~\href{mailto:#2}{\blue{#2}}\quad
+  \faLinkedin~\href{https://www.linkedin.com/in/#3/}{LinkedIn}\quad
+  \faGlobe~#4
+  \end{center}\vspace{-0.8em}}
+
+\renewcommand{\section}[1]{%
+  \par\vspace{0.6em}{\large\bfseries #1}\par\vspace{3pt}
+  \hrule height 1.1pt\vspace{3pt}}
+
+% \entry{left}{right}
+\newcommand{\entry}[2]{\noindent #1\hfill #2\par}
+
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{label=\raisebox{-0.1ex}{\large\textbullet}, leftmargin=0.5in, labelsep=0.15in, itemsep=3pt, topsep=2pt, parsep=0pt}
+\newlist{pubs}{itemize}{1}
+\setlist[pubs]{label=\raisebox{-0.1ex}{\large\textbullet}, leftmargin=0.5in, labelsep=0.15in, itemsep=0.55em, topsep=2pt, parsep=0pt, before=\raggedright}

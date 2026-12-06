@@ -26,3 +26,10 @@ dist-ssr
 .claude/*
 # 獎狀原始檔（含個資，不進 git；只有轉檔後的 public/awards/*.jpg 會發布）
 awards-src/
+
+# LaTeX build output (the published copies live in public/resume-*.pdf)
+resume/*.aux
+resume/*.out
+resume/*.pdf
+resume/*.ttc
+resume/*.ttf
