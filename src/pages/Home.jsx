@@ -62,7 +62,7 @@ const Home = () => {
             <a href={`mailto:${personalInfo.email}`} className="cyber-btn">
               <FaEnvelope aria-hidden="true" /> Email
             </a>
-            <a href={`${import.meta.env.BASE_URL}resume-en.pdf`} download="Samuel_Chao_Resume.pdf" className="cyber-btn">
+            <a href={`${import.meta.env.BASE_URL}resume-en.pdf`} download="ChiHsiang_Chao_Resume.pdf" className="cyber-btn">
               <FaFilePdf aria-hidden="true" /> Resume (EN)
             </a>
             <a href={`${import.meta.env.BASE_URL}resume-zh.pdf`} download="趙啟翔_履歷.pdf" className="cyber-btn">

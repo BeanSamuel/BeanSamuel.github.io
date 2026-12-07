@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: "Samuel Chao",
+  name: "ChiHsiang Chao",
   chineseName: "趙啟翔",
   github: "BeanSamuel",
   email: "samuelchao921221@gmail.com",
