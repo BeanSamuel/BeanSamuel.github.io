@@ -1,16 +1,16 @@
 {
   "repo": "BeanSamuel/cpp_practice",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "totals": {
     "headline": 600,
-    "problems": 603,
-    "cppFiles": 617,
+    "problems": 606,
+    "cppFiles": 620,
     "templates": 14,
-    "commits": 684,
+    "commits": 690,
     "sourceCount": 8,
     "firstDate": "2025-04-20",
-    "activeDays": 170,
-    "currentStreak": 1,
+    "activeDays": 171,
+    "currentStreak": 2,
     "longestStreak": 12
   },
   "sources": [
@@ -18,7 +18,7 @@
       "key": "zerojudge",
       "emoji": "🏯",
       "name": "ZeroJudge",
-      "count": 230,
+      "count": 233,
       "blurb": "Taiwan's finest gauntlet of WA verdicts",
       "url": "https://zerojudge.tw/"
     },
@@ -302,9 +302,40 @@
     "2026-11-05": 7,
     "2026-11-19": 4,
     "2026-12-01": 4,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 3
   },
   "recent": [
+    {
+      "date": "2026-12-17",
+      "sha": "c396f10",
+      "source": "zerojudge",
+      "sourceName": "ZeroJudge",
+      "emoji": "🏯",
+      "category": "ZeroJudge",
+      "problem": "s737",
+      "path": "zerojudge/s737.cpp"
+    },
+    {
+      "date": "2026-12-17",
+      "sha": "9970696",
+      "source": "zerojudge",
+      "sourceName": "ZeroJudge",
+      "emoji": "🏯",
+      "category": "ZeroJudge",
+      "problem": "t428",
+      "path": "zerojudge/t428.cpp"
+    },
+    {
+      "date": "2026-12-17",
+      "sha": "b6918fa",
+      "source": "zerojudge",
+      "sourceName": "ZeroJudge",
+      "emoji": "🏯",
+      "category": "ZeroJudge",
+      "problem": "t426",
+      "path": "zerojudge/t426.cpp"
+    },
     {
       "date": "2026-12-16",
       "sha": "8216c5e",
@@ -514,36 +545,6 @@
       "category": "ZeroJudge",
       "problem": "s610",
       "path": "zerojudge/s610.cpp"
-    },
-    {
-      "date": "2026-10-29",
-      "sha": "b30045d",
-      "source": "zerojudge",
-      "sourceName": "ZeroJudge",
-      "emoji": "🏯",
-      "category": "ZeroJudge",
-      "problem": "s611",
-      "path": "zerojudge/s611.cpp"
-    },
-    {
-      "date": "2026-10-28",
-      "sha": "4cab53e",
-      "source": "cses",
-      "sourceName": "CSES",
-      "emoji": "🇫🇮",
-      "category": "Dynamic Programming",
-      "problem": "Mountain_Range",
-      "path": "CSES/Dynamic_Programming/Mountain_Range.cpp"
-    },
-    {
-      "date": "2026-10-27",
-      "sha": "3849b17",
-      "source": "cses",
-      "sourceName": "CSES",
-      "emoji": "🇫🇮",
-      "category": "Dynamic Programming",
-      "problem": "Two_Sets_II",
-      "path": "CSES/Dynamic_Programming/Two_Sets_II.cpp"
     }
   ]
 }
